@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -23,14 +23,19 @@ interface ServiceItem {
   bullets: string[];
   icon: React.ElementType;
   iconBg: string;
+  iconBorder: string;
   iconColor: string;
   badge?: string;
+  badgeBorder?: string;
 }
 
 export const ServicesSection: React.FC = () => {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftState, setScrollLeftState] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const servicos: ServiceItem[] = [
     {
@@ -46,7 +51,8 @@ export const ServicesSection: React.FC = () => {
         "Performance Extrema em React / Tailwind",
       ],
       icon: Layout,
-      iconBg: "bg-orange-500/15 border-orange-500/30",
+      iconBg: "bg-orange-500/10",
+      iconBorder: "border-orange-500/25",
       iconColor: "text-orange-400",
       badge: "Alta Conversão",
     },
@@ -63,8 +69,9 @@ export const ServicesSection: React.FC = () => {
         "Foco em Conversas e Pedidos no WhatsApp",
       ],
       icon: Target,
-      iconBg: "bg-blue-500/15 border-blue-500/30",
-      iconColor: "text-blue-400",
+      iconBg: "bg-sky-500/10",
+      iconBorder: "border-sky-500/25",
+      iconColor: "text-sky-400",
       badge: "Carro-Chefe",
     },
     {
@@ -77,10 +84,11 @@ export const ServicesSection: React.FC = () => {
       bullets: [
         "Calendário Editorial Estratégico",
         "Posicionamento & Autoridade Digital",
-        "Design Editorial Anti-Canva Pasteurisado",
+        "Design Editorial Anti-Canva Pasteurizado",
       ],
       icon: Share2,
-      iconBg: "bg-rose-500/15 border-rose-500/30",
+      iconBg: "bg-rose-500/10",
+      iconBorder: "border-rose-500/25",
       iconColor: "text-rose-400",
       badge: "Construção de Marca",
     },
@@ -97,8 +105,10 @@ export const ServicesSection: React.FC = () => {
         "Direção e Orientação de Vídeos Nativos",
       ],
       icon: Film,
-      iconBg: "bg-purple-500/15 border-purple-500/30",
+      iconBg: "bg-purple-500/10",
+      iconBorder: "border-purple-500/25",
       iconColor: "text-purple-400",
+      badge: "Engajamento Real",
     },
     {
       id: "automacoes-ia",
@@ -113,7 +123,8 @@ export const ServicesSection: React.FC = () => {
         "Integração com CRM e Notificações em Tempo Real",
       ],
       icon: Bot,
-      iconBg: "bg-cyan-500/15 border-cyan-500/30",
+      iconBg: "bg-cyan-500/10",
+      iconBorder: "border-cyan-500/25",
       iconColor: "text-cyan-400",
       badge: "Inovação",
     },
@@ -130,8 +141,10 @@ export const ServicesSection: React.FC = () => {
         "Gestão de Avaliações e Prova Social Forte",
       ],
       icon: MapPin,
-      iconBg: "bg-emerald-500/15 border-emerald-500/30",
+      iconBg: "bg-emerald-500/10",
+      iconBorder: "border-emerald-500/25",
       iconColor: "text-emerald-400",
+      badge: "Busca Local",
     },
     {
       id: "saas-sob-medida",
@@ -146,8 +159,10 @@ export const ServicesSection: React.FC = () => {
         "Integrações de APIs e Automação de Processos",
       ],
       icon: Code2,
-      iconBg: "bg-violet-500/15 border-violet-500/30",
+      iconBg: "bg-violet-500/10",
+      iconBorder: "border-violet-500/25",
       iconColor: "text-violet-400",
+      badge: "Sistemas & Apps",
     },
     {
       id: "consultoria-tecnica",
@@ -162,8 +177,10 @@ export const ServicesSection: React.FC = () => {
         "Acompanhamento Estratégico Direto com Grégory",
       ],
       icon: Briefcase,
-      iconBg: "bg-amber-500/15 border-amber-500/30",
+      iconBg: "bg-amber-500/10",
+      iconBorder: "border-amber-500/25",
       iconColor: "text-amber-400",
+      badge: "Estratégia 360°",
     },
     {
       id: "automacao-conteudo",
@@ -178,52 +195,136 @@ export const ServicesSection: React.FC = () => {
         "Escala de Produção Visual sem Perda de Qualidade",
       ],
       icon: Sparkles,
-      iconBg: "bg-indigo-500/15 border-indigo-500/30",
+      iconBg: "bg-indigo-500/10",
+      iconBorder: "border-indigo-500/25",
       iconColor: "text-indigo-400",
+      badge: "Design Editorial",
     },
   ];
 
-  const checkScroll = () => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-      setCanScrollLeft(scrollLeft > 10);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-    }
-  };
+  // Triplicamos a lista para criar o buffer infinito contínuo e sem interrupções
+  const infiniteServicos = [...servicos, ...servicos, ...servicos];
 
+  // Garante que o scroll inicial fique posicionado no conjunto central
   useEffect(() => {
-    checkScroll();
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
+    const el = containerRef.current;
+    if (!el) return;
+
+    // Inicializa no meio exato após a montagem
+    const timer = setTimeout(() => {
+      if (el) {
+        const singleSetWidth = el.scrollWidth / 3;
+        el.scrollLeft = singleSetWidth;
+      }
+    }, 50);
+
+    return () => clearTimeout(timer);
   }, []);
 
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = Math.max(340, scrollContainerRef.current.clientWidth * 0.75);
-      scrollContainerRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-      setTimeout(checkScroll, 350);
+  // Monitora o scroll contínuo e faz o teletransporte imperceptível nas extremidades
+  const handleScroll = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const singleSetWidth = el.scrollWidth / 3;
+    if (singleSetWidth <= 0) return;
+
+    // Se chegar muito perto do início, joga para o conjunto do meio
+    if (el.scrollLeft < 20) {
+      el.scrollLeft += singleSetWidth;
     }
+    // Se chegar muito perto do fim, joga de volta para o conjunto do meio
+    else if (el.scrollLeft >= singleSetWidth * 2 - 20) {
+      el.scrollLeft -= singleSetWidth;
+    }
+  }, []);
+
+  // Efeito de movimento contínuo infinito suave (auto-scroll) que pausa com hover ou toque
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    let animationFrameId: number;
+    let lastTime = performance.now();
+
+    const step = (time: number) => {
+      const delta = time - lastTime;
+      lastTime = time;
+
+      if (!isPaused && !isDragging && el) {
+        // Velocidade suave de deslocamento (cerca de 25px por segundo)
+        el.scrollLeft += (delta * 0.035);
+        handleScroll();
+      }
+
+      animationFrameId = requestAnimationFrame(step);
+    };
+
+    animationFrameId = requestAnimationFrame(step);
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isPaused, isDragging, handleScroll]);
+
+  // Navegação manual por botões com loop infinito
+  const scrollStep = (direction: "left" | "right") => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const cardWidth = 380; // largura aproximada do card + gap
+    el.scrollBy({
+      left: direction === "left" ? -cardWidth : cardWidth,
+      behavior: "smooth",
+    });
+
+    // Checa o reposicionamento logo após a animação
+    setTimeout(handleScroll, 350);
+  };
+
+  // Suporte a Arrastar com Mouse (Click & Drag)
+  const handleMouseDown = (e: React.MouseEvent) => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    setIsDragging(true);
+    setHasMoved(false);
+    setStartX(e.pageX - el.offsetLeft);
+    setScrollLeftState(el.scrollLeft);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const el = containerRef.current;
+    if (!el) return;
+
+    const x = e.pageX - el.offsetLeft;
+    const walk = (x - startX) * 1.5; // multiplicador de sensibilidade do drag
+    if (Math.abs(walk) > 5) {
+      setHasMoved(true);
+    }
+    el.scrollLeft = scrollLeftState - walk;
+    handleScroll();
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
   };
 
   return (
     <section
       id="servicos"
-      className="scroll-mt-28 py-20 md:py-28 bg-[#05070E] text-white border-t border-slate-800/80 relative overflow-hidden"
+      className="scroll-mt-28 py-20 md:py-28 bg-[#040711] text-white border-t border-slate-800/80 relative overflow-hidden"
     >
-      {/* Glow Superior Suave de Profundidade */}
+      {/* Glow Superior de Profundidade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/10 rounded-full blur-3xl -z-10"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[650px] h-[400px] bg-blue-600/10 rounded-full blur-3xl -z-10"
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        
-        {/* Header Centralizado Inspirado no Layout de Referência */}
+        {/* Header Centralizado */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 border border-blue-500/30 bg-blue-950/60 text-blue-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 border border-blue-500/30 bg-blue-950/60 text-blue-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-wider mb-5 shadow-sm">
             <span>Soluções Completas de Vendas & Tecnologia</span>
           </div>
 
@@ -235,62 +336,81 @@ export const ServicesSection: React.FC = () => {
             Escalamos seu negócio com tráfego pago de alta performance e automação inteligente com IA. Estratégias comprovadas que geram leads qualificados e aumentam suas vendas.
           </p>
 
-          {/* Chips / Pills de Especialidades no Topo (Estilo Exato da Imagem de Referência) */}
+          {/* Chips / Pills de Especialidades */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold">
-            <span className="rounded-full border border-blue-500/40 bg-blue-950/40 px-4 py-1.5 text-blue-300 backdrop-blur-sm">
+            <span className="rounded-full border border-blue-500/30 bg-blue-950/40 px-4 py-1.5 text-blue-300 backdrop-blur-sm">
               SEO & GEO: Posicionamento no Google e Motores de IA
             </span>
-            <span className="rounded-full border border-indigo-500/40 bg-indigo-950/40 px-4 py-1.5 text-indigo-300 backdrop-blur-sm">
+            <span className="rounded-full border border-indigo-500/30 bg-indigo-950/40 px-4 py-1.5 text-indigo-300 backdrop-blur-sm">
               Consultoria em IA: Diagnóstico, Viabilidade e Piloto Operacional
             </span>
-            <span className="rounded-full border border-purple-500/40 bg-purple-950/40 px-4 py-1.5 text-purple-300 backdrop-blur-sm">
+            <span className="rounded-full border border-purple-500/30 bg-purple-950/40 px-4 py-1.5 text-purple-300 backdrop-blur-sm">
               Automação de Conteúdo: Carrosséis e Vídeos Curtos
             </span>
           </div>
         </div>
 
-        {/* Controles de Navegação do Carrossel (Setas Direita e Esquerda) */}
+        {/* Controles do Carrossel Infinito com Setas Direita e Esquerda */}
         <div className="flex items-center justify-between mb-6">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
-            Deslize para ver todos os serviços ({servicos.length})
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+              Carrossel infinito • Arraste para os lados ou use as setas
+            </span>
+          </div>
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => scroll("left")}
-              disabled={!canScrollLeft}
-              className={`h-10 w-10 rounded-full border flex items-center justify-center transition-all ${
-                canScrollLeft
-                  ? "border-slate-700 bg-slate-900/90 text-white hover:bg-blue-600 hover:border-blue-500 shadow-lg active:scale-95"
-                  : "border-slate-800 bg-slate-950/50 text-slate-600 cursor-not-allowed opacity-40"
-              }`}
+              onClick={() => scrollStep("left")}
+              className="h-10 w-10 rounded-full border border-slate-700 bg-[#0A0F1E] text-slate-200 hover:text-white hover:bg-blue-600 hover:border-blue-500 flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
               aria-label="Rolar para esquerda"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
             <button
-              onClick={() => scroll("right")}
-              disabled={!canScrollRight}
-              className={`h-10 w-10 rounded-full border flex items-center justify-center transition-all ${
-                canScrollRight
-                  ? "border-slate-700 bg-slate-900/90 text-white hover:bg-blue-600 hover:border-blue-500 shadow-lg active:scale-95"
-                  : "border-slate-800 bg-slate-950/50 text-slate-600 cursor-not-allowed opacity-40"
-              }`}
+              onClick={() => scrollStep("right")}
+              className="h-10 w-10 rounded-full border border-slate-700 bg-[#0A0F1E] text-slate-200 hover:text-white hover:bg-blue-600 hover:border-blue-500 flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
               aria-label="Rolar para direita"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Trilha do Carrossel com Scroll Suave e Snap */}
+      {/* =========================================================================
+          TRILHA DO CARROSSEL INFINITO COM DRAG E CARDS MINIMALISTAS
+         ========================================================================= */}
+      <div className="relative w-full">
+        {/* Sombras de fade suave nas bordas laterais */}
         <div
-          ref={scrollContainerRef}
-          onScroll={checkScroll}
-          className="flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-2 scroll-smooth snap-x snap-mandatory focus:outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-5 sm:mx-0 sm:px-0"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-[#040711] to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l from-[#040711] to-transparent z-10"
+        />
+
+        <div
+          ref={containerRef}
+          onScroll={handleScroll}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => {
+            setIsPaused(false);
+            handleMouseUp();
+          }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+          className={`flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-2 select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 sm:px-8 ${
+            isDragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
         >
-          {servicos.map((servico) => {
+          {infiniteServicos.map((servico, idx) => {
             const whatsappServicoHref = `https://wa.me/${SITE_CONFIG.telefoneRaw}?text=Ol%C3%A1%20Gr%C3%A9gory!%20Gostaria%20de%20conversar%20sobre%20o%20servi%C3%A7o%20de%20*${encodeURIComponent(
               servico.nome
             )}*%20para%20minha%20empresa.`;
@@ -299,52 +419,52 @@ export const ServicesSection: React.FC = () => {
 
             return (
               <div
-                key={servico.id}
-                className="w-[85vw] sm:w-[360px] lg:w-[380px] shrink-0 snap-start rounded-3xl border border-slate-800/90 bg-[#0B0F19] p-7 sm:p-8 flex flex-col justify-between hover:border-blue-500/50 hover:bg-[#0D1222] transition-all duration-300 shadow-xl group"
+                key={`${servico.id}-${idx}`}
+                className="w-[85vw] sm:w-[350px] lg:w-[370px] shrink-0 rounded-3xl border border-slate-800/80 bg-[#070B16] p-6 sm:p-7 flex flex-col justify-between hover:border-blue-500/40 hover:bg-[#0A1020] transition-all duration-200 shadow-xl group"
               >
                 <div>
-                  {/* Topo do Card: Ícone em Badge e Badge Opcional */}
+                  {/* Topo do Card Minimalista: Ícone em Squircle e Badge */}
                   <div className="flex items-center justify-between">
                     <div
-                      className={`h-12 w-12 rounded-2xl border flex items-center justify-center shadow-md ${servico.iconBg}`}
+                      className={`h-11 w-11 rounded-2xl border flex items-center justify-center shadow-inner ${servico.iconBg} ${servico.iconBorder}`}
                     >
-                      <IconComponent className={`h-6 w-6 ${servico.iconColor}`} />
+                      <IconComponent className={`h-5 w-5 ${servico.iconColor}`} />
                     </div>
 
                     {servico.badge && (
-                      <span className="rounded-full bg-blue-950/80 border border-blue-500/30 px-3 py-1 text-[11px] font-bold text-blue-300 tracking-tight">
+                      <span className="rounded-full bg-blue-950/70 border border-blue-500/30 px-3 py-1 text-[11px] font-semibold text-blue-300 tracking-tight">
                         {servico.badge}
                       </span>
                     )}
                   </div>
 
                   {/* Nome do Serviço */}
-                  <h3 className="mt-6 font-heading font-extrabold text-xl sm:text-2xl text-white group-hover:text-blue-300 transition-colors">
+                  <h3 className="mt-5 font-heading font-extrabold text-xl sm:text-2xl text-white group-hover:text-blue-300 transition-colors tracking-tight">
                     {servico.nome}
                   </h3>
 
                   {/* Resumo Direto de Impacto */}
-                  <p className="mt-2.5 text-xs sm:text-sm font-semibold text-slate-300 leading-snug">
+                  <p className="mt-3 text-xs sm:text-sm font-medium text-slate-300 leading-relaxed font-sans">
                     {servico.resumo}
                   </p>
 
-                  {/* Descrição Detalhada */}
-                  <p className="mt-3.5 text-xs sm:text-sm text-slate-400 font-sans leading-relaxed">
+                  {/* Descrição Detalhada em Tom Minimalista */}
+                  <p className="mt-2.5 text-xs text-slate-400 font-sans leading-relaxed">
                     {servico.descricao}
                   </p>
 
-                  {/* Lista de Bullets com Pontos de Destaque */}
-                  <div className="mt-6 pt-5 border-t border-slate-800/80">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 block mb-3">
-                      Entregáveis & Destaques:
+                  {/* Entregáveis & Destaques com Bullets */}
+                  <div className="mt-6 pt-5 border-t border-white/[0.06]">
+                    <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 block mb-3">
+                      ENTREGÁVEIS & DESTAQUES:
                     </span>
                     <ul className="space-y-2">
                       {servico.bullets.map((bullet, bIdx) => (
                         <li
                           key={bIdx}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-300 font-sans leading-relaxed"
+                          className="flex items-start text-xs sm:text-[13px] text-slate-300 font-sans leading-relaxed"
                         >
-                          <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0 mt-2" />
+                          <span className="text-blue-400 font-bold mr-2 select-none">•</span>
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -352,13 +472,18 @@ export const ServicesSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Botão de Solicitar Proposta via WhatsApp */}
-                <div className="mt-8 pt-5 border-t border-slate-800/80">
+                {/* Botão de Solicitar Proposta (Estilo Exato da Referência) */}
+                <div className="mt-6 pt-5 border-t border-white/[0.06]">
                   <a
                     href={whatsappServicoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:bg-blue-600 hover:border-blue-500 px-5 py-3 text-xs sm:text-sm font-bold text-white transition-all duration-200 group-hover:border-blue-500/70 shadow-sm"
+                    onClick={(e) => {
+                      if (hasMoved) {
+                        e.preventDefault();
+                      }
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0D1426] border border-slate-800 hover:border-blue-500 hover:bg-blue-600 px-5 py-3 text-xs sm:text-sm font-bold text-white transition-all duration-200 group-hover:border-blue-500/70 shadow-sm"
                   >
                     <span>Solicitar Proposta</span>
                     <ArrowRight className="h-4 w-4 text-blue-300 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
@@ -368,10 +493,12 @@ export const ServicesSection: React.FC = () => {
             );
           })}
         </div>
+      </div>
 
-        {/* Rodapé do Carrossel com CTA Rápido */}
-        <div className="mt-12 text-center pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm text-slate-400">
+      {/* Rodapé da Seção com Link Direto para o Portfólio */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 mt-10">
+        <div className="text-center pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-slate-400 font-sans">
             Precisa de um pacote integrado com múltiplos serviços?
           </p>
           <a
@@ -382,7 +509,6 @@ export const ServicesSection: React.FC = () => {
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
-
       </div>
     </section>
   );
