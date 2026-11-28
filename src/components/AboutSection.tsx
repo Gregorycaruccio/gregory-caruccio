@@ -72,18 +72,23 @@ export const AboutSection: React.FC = () => {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-2xl overflow-hidden border border-slate-700/80 bg-black/80 hover:border-blue-500/70 transition-all duration-200 shadow-xl mb-6 relative"
+                className="group block rounded-2xl overflow-hidden border border-slate-700/80 bg-black/90 hover:border-pink-500/60 transition-all duration-200 shadow-xl mb-6"
                 aria-label="Acessar perfil de Grégory Caruccio no Instagram @ogregdomarketing"
               >
                 <img
                   src="/images/gregory-instagram-profile.png"
                   alt="Perfil oficial de Grégory Caruccio no Instagram @ogregdomarketing"
-                  className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
                 />
-                <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-200 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 group-hover:text-blue-300 transition-all shadow-md">
-                  <Instagram className="h-3 w-3 text-pink-400" />
-                  <span>@ogregdomarketing</span>
-                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-t border-slate-800 text-xs text-slate-300 font-semibold group-hover:bg-[#0D1222] transition-colors">
+                  <span className="flex items-center gap-1.5 text-pink-400">
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span className="font-bold">@ogregdomarketing</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-blue-400 font-bold group-hover:text-blue-300">
+                    <span>Acessar Perfil</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
                 </div>
               </a>
 

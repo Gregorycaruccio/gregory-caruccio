@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   // WhatsApp Oficial (Formato DDI + DDD + Número)
   telefoneRaw: "5551980552320", 
   telefoneFormatado: "(51) 98055-2320",
-  instagramUrl: "https://instagram.com/gregorycaruccio",
+  instagramUrl: "https://instagram.com/ogregdomarketing",
   
   // Hero Section — Foco em Conversão e Vendas Reais
   hero: {
