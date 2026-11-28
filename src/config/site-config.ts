@@ -21,8 +21,8 @@ export const SITE_CONFIG = {
   email: "contato@gregorycaruccio.com.br",
   
   // WhatsApp Oficial (Formato DDI + DDD + Número)
-  telefoneRaw: "5551980552320", 
-  telefoneFormatado: "(51) 98055-2320",
+  telefoneRaw: "5551982199562", 
+  telefoneFormatado: "(51) 98219-9562",
   instagramUrl: "https://instagram.com/ogregdomarketing",
   
   // Hero Section — Foco em Conversão e Vendas Reais
