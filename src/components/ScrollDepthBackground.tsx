@@ -11,7 +11,7 @@ export const ScrollDepthBackground: React.FC = () => {
     const sections = [
       { id: "inicio", label: "Início" },
       { id: "metodo", label: "Método A.C.C.O" },
-      { id: "servicos", label: "Nossos Serviços" },
+      { id: "servicos", label: "Serviços" },
       { id: "portfolio", label: "Portfólio & Cases" },
       { id: "sobre", label: "Sobre o Grégory" },
       { id: "processo", label: "Como Funciona" },

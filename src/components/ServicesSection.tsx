@@ -329,7 +329,7 @@ export const ServicesSection: React.FC = () => {
           </div>
 
           <h2 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
-            Nossos <span className="text-blue-400">Serviços</span>
+            Serviços
           </h2>
 
           <p className="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
