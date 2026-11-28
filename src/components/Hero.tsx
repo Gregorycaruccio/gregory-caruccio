@@ -83,10 +83,10 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href="#combo-growth"
+                href="#portfolio"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 backdrop-blur-md hover:bg-slate-800 text-slate-200 px-5 py-3.5 text-xs sm:text-sm font-semibold transition-colors"
               >
-                <span>Conhecer o Combo Growth</span>
+                <span>Ver Portfólio & Casos</span>
               </a>
             </div>
 

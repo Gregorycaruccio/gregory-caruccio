@@ -4,7 +4,7 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { ServicesSection } from "./components/ServicesSection";
-import { ComboGrowthSection } from "./components/ComboGrowthSection";
+import { PortfolioSection } from "./components/PortfolioSection";
 import { AboutSection } from "./components/AboutSection";
 import { ProcessSection } from "./components/ProcessSection";
 import { CtaBanner } from "./components/CtaBanner";
@@ -26,7 +26,7 @@ export const App: React.FC = () => {
           <Hero />
           <EcosystemSection />
           <ServicesSection />
-          <ComboGrowthSection />
+          <PortfolioSection />
           <AboutSection />
           <ProcessSection />
           <CtaBanner />

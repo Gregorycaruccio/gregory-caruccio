@@ -59,10 +59,10 @@ export const Navbar: React.FC = () => {
           </a>
 
           <a
-            href="#combo-growth"
+            href="#portfolio"
             className="inline-flex items-center gap-1.5 rounded-full bg-blue-950/70 border border-blue-500/40 px-3 py-1 text-blue-300 hover:bg-blue-900/60 transition-colors font-bold whitespace-nowrap shrink-0"
           >
-            <span>Combo Growth</span>
+            <span>Portfólio</span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
           </a>
 
@@ -127,11 +127,11 @@ export const Navbar: React.FC = () => {
               Nossos Serviços
             </a>
             <a
-              href="#combo-growth"
+              href="#portfolio"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl px-3.5 py-2.5 font-bold text-blue-300 bg-blue-950/70 border border-blue-500/40 flex items-center justify-between"
             >
-              <span>Combo Growth</span>
+              <span>Portfólio</span>
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             </a>
             <a

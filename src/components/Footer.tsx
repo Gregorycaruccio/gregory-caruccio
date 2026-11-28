@@ -37,10 +37,10 @@ export const Footer: React.FC = () => {
               Método A.C.C.O
             </a>
             <a
-              href="#combo-growth"
+              href="#portfolio"
               className="hover:text-blue-300 transition-colors text-blue-400 font-bold"
             >
-              Combo Growth
+              Portfólio
             </a>
             <a href="#servicos" className="hover:text-blue-400 transition-colors">
               Serviços

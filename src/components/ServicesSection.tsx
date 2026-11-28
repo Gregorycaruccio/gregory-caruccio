@@ -375,10 +375,10 @@ export const ServicesSection: React.FC = () => {
             Precisa de um pacote integrado com múltiplos serviços?
           </p>
           <a
-            href="#combo-growth"
+            href="#portfolio"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-400 hover:text-blue-300 transition-colors"
           >
-            <span>Conheça nosso plano completo Combo Growth</span>
+            <span>Ver Casos Reais no Portfólio</span>
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
