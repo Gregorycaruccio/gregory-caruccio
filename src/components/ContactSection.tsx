@@ -7,7 +7,7 @@ export const ContactSection: React.FC = () => {
   const [empresa, setEmpresa] = useState("");
   const [cidade, setCidade] = useState("");
   const [segmento, setSegmento] = useState("Gastronomia & Delivery");
-  const [servico, setServico] = useState("Combo Growth (R$ 1.600/mês)");
+  const [servico, setServico] = useState("Combo Growth");
   const [objetivo, setObjetivo] = useState(
     "Aumentar volume de vendas e mensagens no WhatsApp"
   );
@@ -219,29 +219,38 @@ Gostaria de entender os próximos passos para aplicar essa estratégia no meu ne
                       onChange={(e) => setServico(e.target.value)}
                       className="w-full bg-[#070A14] border border-blue-500/40 rounded-xl px-3 py-3 text-blue-300 focus:border-blue-400 focus:ring-1 focus:ring-blue-400 outline-none transition text-sm font-bold"
                     >
-                      <option value="Combo Growth (R$ 1.600/mês)">
-                        Combo Growth (R$ 1.600)
+                      <option value="Combo Growth">
+                        Combo Growth (Assessoria Completa)
                       </option>
-                      <option value="Meta Ads Direto (R$ 850/mês)">
-                        Meta Ads (R$ 850)
+                      <option value="Gestão de Tráfego Pago">
+                        Gestão de Tráfego Pago (Meta & Google)
                       </option>
-                      <option value="Google Ads Alta Intenção (R$ 850/mês)">
-                        Google Ads (R$ 850)
+                      <option value="Social Media & Autoridade">
+                        Social Media & Autoridade
                       </option>
-                      <option value="Cerco Total Meta + Google (R$ 1.300/mês)">
-                        Cerco Total (R$ 1.300)
+                      <option value="Criação de Conteúdo & Roteiros">
+                        Criação de Conteúdo & Roteiros
                       </option>
-                      <option value="Social Media Autoridade (R$ 950/mês)">
-                        Social Media (R$ 950)
+                      <option value="Landing Page + Blog">
+                        Landing Page + Blog
                       </option>
-                      <option value="Landing Page de Alta Conversão">
-                        Landing Page
+                      <option value="Automações com IA & SDRs">
+                        Automações com IA & SDRs
                       </option>
-                      <option value="Bots no WhatsApp & SDRs com IA">
-                        Bots no WhatsApp & SDRs com IA
+                      <option value="Google Meu Negócio & SEO Local">
+                        Google Meu Negócio & SEO Local
                       </option>
-                      <option value="Cardápios & Catálogos WhatsApp">
-                        Cardápios WhatsApp
+                      <option value="SaaS Sob Medida & Softwares">
+                        SaaS Sob Medida & Softwares
+                      </option>
+                      <option value="Consultoria Técnica de Marketing">
+                        Consultoria Técnica de Marketing
+                      </option>
+                      <option value="Automação de Conteúdo & Carrosséis">
+                        Automação de Conteúdo & Carrosséis
+                      </option>
+                      <option value="Outro Serviço sob Demanda">
+                        Outro Serviço sob Demanda
                       </option>
                     </select>
                   </div>

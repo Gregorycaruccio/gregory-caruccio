@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "../config/site-config";
 
 export const ComboGrowthSection: React.FC = () => {
   const combo = SITE_CONFIG.comboGrowth;
-  const whatsappComboHref = `https://wa.me/${SITE_CONFIG.telefoneRaw}?text=Ol%C3%A1%20Gr%C3%A9gory!%20Tenho%20interesse%20no%20Combo%20Growth%20(R$%201.600/m%C3%AAs)%20para%20minha%20empresa.%20Como%20funciona%20o%20in%C3%ADcio?`;
+  const whatsappComboHref = `https://wa.me/${SITE_CONFIG.telefoneRaw}?text=Ol%C3%A1%20Gr%C3%A9gory!%20Tenho%20interesse%20no%20Combo%20Growth%20para%20minha%20empresa.%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20e%20entender%20como%20funciona%20o%20in%C3%ADcio.`;
 
   return (
     <section
@@ -59,21 +59,26 @@ export const ComboGrowthSection: React.FC = () => {
             </div>
 
             <div className="rounded-2xl border border-blue-500/30 bg-[#070A14]/90 p-6 shrink-0 flex flex-col sm:items-end shadow-inner">
-              <span className="text-xs text-slate-400 line-through">
-                De R$ 2.000,00 por mês avulso
+              <span className="text-xs font-mono font-bold text-blue-400 uppercase tracking-wider">
+                Investimento Personalizado
               </span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <code className="font-mono text-white text-3xl sm:text-4xl font-extrabold tracking-normal">
-                  {combo.preco}
-                </code>
-                <span className="text-xs text-slate-400 font-medium">
-                  {combo.periodo}
+              <div className="mt-1 text-left sm:text-right">
+                <span className="text-lg sm:text-2xl text-white font-extrabold block">
+                  Orçamento Sob Medida
+                </span>
+                <span className="text-xs text-slate-400 mt-1 block">
+                  Adequado ao momento e porte da sua empresa
                 </span>
               </div>
-              <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs text-emerald-400 font-semibold">
-                <Check className="h-3.5 w-3.5" />
-                {combo.economia}
-              </span>
+              <a
+                href={whatsappComboHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-indigo-500 px-5 py-3 text-xs sm:text-sm font-bold text-white transition-all shadow-md shadow-blue-600/25 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Fazer um Orçamento</span>
+                <ArrowRight className="h-4 w-4 text-blue-200" />
+              </a>
             </div>
           </div>
 
@@ -120,7 +125,7 @@ export const ComboGrowthSection: React.FC = () => {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] shadow-lg shadow-blue-600/30"
             >
-              <span>Contratar o Combo Growth</span>
+              <span>Fazer um Orçamento no WhatsApp</span>
               <ArrowRight className="h-4 w-4 text-blue-200" />
             </a>
           </div>

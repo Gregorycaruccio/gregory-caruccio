@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
     subtitulo:
       "Tráfego pago hiperlocal no Meta Ads e Google, autoridade no Instagram, páginas rápidas em React e automações com bots e SDRs de Inteligência Artificial. Chega de pagar agência para postar artes genéricas: colocamos pessoas prontas para comprar no WhatsApp da sua empresa em Tramandaí, Cidreira, Litoral Norte e em todo o Brasil.",
     ctaPrincipal: "Conversar com o Grégory no WhatsApp",
-    ctaSecundario: "Conhecer o Combo Growth (R$ 1.600)",
+    ctaSecundario: "Conhecer o Combo Growth",
     metricas: [
       { valor: "+R$ 1.6M", label: "Em vendas geradas para negócios locais" },
       { valor: "R$ 3,40", label: "Custo médio por conversa qualificada" },
@@ -110,10 +110,10 @@ export const SITE_CONFIG = {
   comboGrowth: {
     nome: "Combo Growth",
     subtitulo: "A Estratégia Completa: Tráfego Pago + Social Media + Vendas no WhatsApp",
-    preco: "R$ 1.600,00",
-    periodo: "/ mês",
+    preco: "Sob Medida",
+    periodo: "",
     destaque: "O Carro-Chefe Mais Contratado",
-    economia: "Economia de R$ 400 em comparação com as contratações individuais",
+    economia: "Assessoria unificada com o melhor custo-benefício para seu negócio",
     descricao:
       "A solução definitiva para o empresário que não tem tempo de ficar postando no Instagram ou tentando adivinhar como o gerenciador de anúncios funciona. Unimos a atração de novos clientes com a autoridade visual da sua marca em um único contrato direto comigo.",
     entregaveis: [
@@ -537,14 +537,14 @@ export const SITE_CONFIG = {
   // Perguntas Frequentes (FAQ)
   faq: [
     {
-      pergunta: "Por que o Combo Growth de R$ 1.600 é mais vantajoso que contratar apenas tráfego pago?",
+      pergunta: "Por que o Combo Growth é mais vantajoso que contratar apenas tráfego pago ou social media isolado?",
       resposta:
         "O tráfego pago atrai o cliente até a sua porta. Quando ele clica no anúncio, o primeiro impulso dele é olhar o seu perfil no Instagram para checar se a sua empresa é confiável. Se o perfil estiver sem posts há semanas ou com fotos mal feitas, ele desiste e não manda mensagem. O Combo Growth resolve os dois lados da mesma moeda: atrai novas pessoas todo dia com os anúncios e passa autoridade imediata no feed.",
     },
     {
-      pergunta: "O valor investido nos anúncios está incluso na mensalidade de R$ 1.600?",
+      pergunta: "O valor investido nos anúncios está incluso na assessoria técnica?",
       resposta:
-        "Não. A mensalidade cobre a minha assessoria técnica completa: planejamento, criação de anúncios, gestão diária, dayparting, produção de conteúdo e reuniões semanais. O orçamento dos anúncios é pago diretamente por você para o Meta (Facebook/Instagram) e Google, através de cartão de crédito ou boleto, com controle total do seu extrato.",
+        "Não. A assessoria cobre o planejamento técnico completo: elaboração da estratégia, criação de anúncios, gestão diária, dayparting, produção de conteúdo e reuniões semanais. O orçamento dos anúncios é pago diretamente por você para as plataformas (Meta e Google), através de cartão de crédito ou boleto, com controle total do seu extrato.",
     },
     {
       pergunta: "Quanto preciso investir em anúncios por dia para ter resultado no Litoral Norte?",

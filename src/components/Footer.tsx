@@ -40,10 +40,7 @@ export const Footer: React.FC = () => {
               href="#combo-growth"
               className="hover:text-blue-300 transition-colors text-blue-400 font-bold"
             >
-              Combo Growth (R$ 1.600)
-            </a>
-            <a href="#nichos" className="hover:text-blue-400 transition-colors">
-              Cases Práticos
+              Combo Growth
             </a>
             <a href="#servicos" className="hover:text-blue-400 transition-colors">
               Serviços
