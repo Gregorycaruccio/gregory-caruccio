@@ -15,7 +15,7 @@ import { WhatsAppFloat } from "./components/WhatsAppFloat";
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-[100dvh] bg-[#FAFBFF] text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white relative overflow-x-clip">
+    <div className="min-h-[100dvh] bg-[#040711] text-white flex flex-col font-sans selection:bg-blue-600 selection:text-white relative overflow-x-clip">
       {/* Background Dinâmico de Profundidade com Parallax no Scroll */}
       <ScrollDepthBackground />
 

@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
       {/* ======================================================== */}
       {/* BANNER HERO DE PONTA A PONTA COM FOTO NÍTIDA E GRADIENTE */}
       {/* ======================================================== */}
-      <header className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center bg-[#05070E] text-white overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-20">
+      <header id="inicio" className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center bg-[#05070E] text-white overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-20">
         
         {/* Layer da Foto do Grégory ancorada à direita (Sem cobrir o rosto) */}
         <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[58%] xl:w-[52%] h-full z-0 overflow-hidden">
