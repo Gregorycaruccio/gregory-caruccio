@@ -7,7 +7,7 @@ export const ContactSection: React.FC = () => {
   const [empresa, setEmpresa] = useState("");
   const [cidade, setCidade] = useState("");
   const [segmento, setSegmento] = useState("Gastronomia & Delivery");
-  const [servico, setServico] = useState("Combo Growth");
+  const [servico, setServico] = useState("Assessoria Comercial 360°");
   const [objetivo, setObjetivo] = useState(
     "Aumentar volume de vendas e mensagens no WhatsApp"
   );
@@ -219,8 +219,8 @@ Gostaria de entender os próximos passos para aplicar essa estratégia no meu ne
                       onChange={(e) => setServico(e.target.value)}
                       className="w-full bg-[#070A14] border border-blue-500/40 rounded-xl px-3 py-3 text-blue-300 focus:border-blue-400 focus:ring-1 focus:ring-blue-400 outline-none transition text-sm font-bold"
                     >
-                      <option value="Combo Growth">
-                        Combo Growth (Assessoria Completa)
+                      <option value="Assessoria Comercial 360°">
+                        Assessoria Comercial 360° (Tráfego + Social + IA)
                       </option>
                       <option value="Gestão de Tráfego Pago">
                         Gestão de Tráfego Pago (Meta & Google)

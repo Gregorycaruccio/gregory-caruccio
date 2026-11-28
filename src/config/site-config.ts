@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
     subtitulo:
       "Tráfego pago hiperlocal no Meta Ads e Google, autoridade no Instagram, páginas rápidas em React e automações com bots e SDRs de Inteligência Artificial. Chega de pagar agência para postar artes genéricas: colocamos pessoas prontas para comprar no WhatsApp da sua empresa em Tramandaí, Cidreira, Litoral Norte e em todo o Brasil.",
     ctaPrincipal: "Conversar com o Grégory no WhatsApp",
-    ctaSecundario: "Conhecer o Combo Growth",
+    ctaSecundario: "Ver Portfólio & Casos",
     metricas: [
       { valor: "+R$ 1.6M", label: "Em vendas geradas para negócios locais" },
       { valor: "R$ 3,40", label: "Custo médio por conversa qualificada" },
@@ -537,9 +537,9 @@ export const SITE_CONFIG = {
   // Perguntas Frequentes (FAQ)
   faq: [
     {
-      pergunta: "Por que o Combo Growth é mais vantajoso que contratar apenas tráfego pago ou social media isolado?",
+      pergunta: "Por que uma assessoria completa é mais vantajosa que contratar apenas tráfego pago ou social media isolado?",
       resposta:
-        "O tráfego pago atrai o cliente até a sua porta. Quando ele clica no anúncio, o primeiro impulso dele é olhar o seu perfil no Instagram para checar se a sua empresa é confiável. Se o perfil estiver sem posts há semanas ou com fotos mal feitas, ele desiste e não manda mensagem. O Combo Growth resolve os dois lados da mesma moeda: atrai novas pessoas todo dia com os anúncios e passa autoridade imediata no feed.",
+        "O tráfego pago atrai o cliente até a sua porta. Quando ele clica no anúncio, o primeiro impulso dele é olhar o seu perfil no Instagram para checar se a sua empresa é confiável. Se o perfil estiver sem posts há semanas ou com fotos mal feitas, ele desiste e não manda mensagem. Nossa assessoria integrada resolve os dois lados da mesma moeda: atrai novas pessoas todo dia com os anúncios e passa autoridade imediata no feed.",
     },
     {
       pergunta: "O valor investido nos anúncios está incluso na assessoria técnica?",
