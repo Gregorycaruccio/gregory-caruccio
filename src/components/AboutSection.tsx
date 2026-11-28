@@ -1,5 +1,5 @@
 import React from "react";
-import { UserCheck, Camera, TrendingUp, Bot, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
+import { UserCheck, Camera, TrendingUp, Bot, MapPin, CheckCircle2, ArrowRight, Instagram, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "../config/site-config";
 
 export const AboutSection: React.FC = () => {
@@ -67,31 +67,31 @@ export const AboutSection: React.FC = () => {
           {/* Lado Esquerdo: Manifesto Direto em Preto e Gradiente com CTA e Foto Real */}
           <div className="lg:col-span-5 rounded-3xl border border-blue-500/30 bg-gradient-to-br from-[#0B0F1A] via-[#0E1526] to-[#121B32] p-7 sm:p-9 text-white flex flex-col justify-between shadow-2xl">
             <div>
-              {/* Foto de Perfil Executiva do Grégory */}
-              <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/[0.1]">
+              {/* Card Oficial do Instagram do Grégory com Link Direto */}
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-2xl overflow-hidden border border-slate-700/80 bg-black/80 hover:border-blue-500/70 transition-all duration-200 shadow-xl mb-6 relative"
+                aria-label="Acessar perfil de Grégory Caruccio no Instagram @ogregdomarketing"
+              >
                 <img
-                  src="/images/gregory-portrait.jpg"
-                  alt="Grégory Caruccio"
-                  className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-cover object-top border-2 border-blue-500/40 shadow-lg shrink-0"
+                  src="/images/gregory-instagram-profile.png"
+                  alt="Perfil oficial de Grégory Caruccio no Instagram @ogregdomarketing"
+                  className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
-                <div>
-                  <span className="font-heading font-extrabold text-white text-base sm:text-lg block leading-snug">
-                    {SITE_CONFIG.nome}
-                  </span>
-                  <span className="text-xs text-blue-400 font-semibold block mt-0.5">
-                    Estrategista de Vendas & Tráfego Pago
-                  </span>
-                  <span className="text-[11px] text-slate-400 block mt-1">
-                    Litoral Norte RS & Atendimento Nacional
-                  </span>
+                <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-200 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 group-hover:text-blue-300 transition-all shadow-md">
+                  <Instagram className="h-3 w-3 text-pink-400" />
+                  <span>@ogregdomarketing</span>
+                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
                 </div>
-              </div>
+              </a>
 
               <span className="text-xs font-mono font-bold text-blue-400 uppercase tracking-wider block mb-3">
                 Posicionamento Técnico
               </span>
               <p className="font-heading text-lg sm:text-xl font-bold text-white leading-snug">
-                "O mesmo especialista que planeja a estratégia comercial é quem aperta os botões e cobra resultados de caixa toda semana."
+                "Da estratégia de tráfego à conversão direta no WhatsApp: presença digital dominante e engenharia comercial focadas em gerar vendas reais todos os dias."
               </p>
 
               <div className="mt-6 pt-6 border-t border-white/[0.08] space-y-3.5 text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
