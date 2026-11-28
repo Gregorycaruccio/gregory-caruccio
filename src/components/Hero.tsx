@@ -182,20 +182,20 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Lado Direito: Grid Bento 2x2 com Métricas Auditadas */}
+            {/* Lado Direito: Grid Bento com Métricas Auditadas */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200 sm:col-span-2">
                 <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-                  Volume de Vendas Locais
+                  Conversão Clique → WhatsApp
                 </span>
                 <div className="mt-2 flex items-baseline gap-2">
                   <code className="font-mono text-slate-950 font-black text-3xl sm:text-4xl tracking-tight">
-                    +R$ 1.6M
+                    85,7%
                   </code>
                 </div>
                 <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
-                  Gerados diretamente no balcão e no WhatsApp para nossos clientes parceiros.
+                  Média de visitantes de anúncios que efetivamente abrem a conversa de compra no WhatsApp para negociar.
                 </p>
               </div>
 
@@ -224,20 +224,6 @@ export const Hero: React.FC = () => {
                 </div>
                 <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
                   Contratos renovados mês a mês pelo retorno comprovado, sem fidelidade forçada.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-                  Conversão Clique → WhatsApp
-                </span>
-                <div className="mt-2 flex items-baseline gap-2">
-                  <code className="font-mono text-slate-950 font-black text-3xl sm:text-4xl tracking-tight">
-                    85,7%
-                  </code>
-                </div>
-                <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
-                  Média de visitantes de anúncios que efetivamente abrem a conversa de compra.
                 </p>
               </div>
 
