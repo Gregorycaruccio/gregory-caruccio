@@ -25,17 +25,16 @@ interface ServiceItem {
   iconBg: string;
   iconBorder: string;
   iconColor: string;
-  badge?: string;
-  badgeBorder?: string;
+  badge: string;
 }
 
 export const ServicesSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
+  const [isPointerDown, setIsPointerDown] = useState(false);
   const [startX, setStartX] = useState(0);
-  const [scrollLeftState, setScrollLeftState] = useState(0);
-  const [hasMoved, setHasMoved] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [scrollLeftPos, setScrollLeftPos] = useState(0);
+  const [hasDragged, setHasDragged] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const servicos: ServiceItem[] = [
     {
@@ -108,7 +107,7 @@ export const ServicesSection: React.FC = () => {
       iconBg: "bg-purple-500/10",
       iconBorder: "border-purple-500/25",
       iconColor: "text-purple-400",
-      badge: "Engajamento Real",
+      badge: "Engajamento & Reels",
     },
     {
       id: "automacoes-ia",
@@ -126,7 +125,7 @@ export const ServicesSection: React.FC = () => {
       iconBg: "bg-cyan-500/10",
       iconBorder: "border-cyan-500/25",
       iconColor: "text-cyan-400",
-      badge: "Inovação",
+      badge: "Inovação & IA 24/7",
     },
     {
       id: "google-meu-negocio",
@@ -144,7 +143,7 @@ export const ServicesSection: React.FC = () => {
       iconBg: "bg-emerald-500/10",
       iconBorder: "border-emerald-500/25",
       iconColor: "text-emerald-400",
-      badge: "Busca Local",
+      badge: "Busca Hiperlocal",
     },
     {
       id: "saas-sob-medida",
@@ -162,7 +161,7 @@ export const ServicesSection: React.FC = () => {
       iconBg: "bg-violet-500/10",
       iconBorder: "border-violet-500/25",
       iconColor: "text-violet-400",
-      badge: "Sistemas & Apps",
+      badge: "Sistemas Exclusivos",
     },
     {
       id: "consultoria-tecnica",
@@ -202,26 +201,27 @@ export const ServicesSection: React.FC = () => {
     },
   ];
 
-  // Triplicamos a lista para criar o buffer infinito contínuo e sem interrupções
+  // Triplicamos a lista para criar um trilho contínuo 100% infinito
   const infiniteServicos = [...servicos, ...servicos, ...servicos];
 
-  // Garante que o scroll inicial fique posicionado no conjunto central
+  // Garante posicionamento central após montagem
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    // Inicializa no meio exato após a montagem
-    const timer = setTimeout(() => {
+    const initTimer = setTimeout(() => {
       if (el) {
         const singleSetWidth = el.scrollWidth / 3;
-        el.scrollLeft = singleSetWidth;
+        if (singleSetWidth > 0) {
+          el.scrollLeft = singleSetWidth;
+        }
       }
-    }, 50);
+    }, 60);
 
-    return () => clearTimeout(timer);
+    return () => clearTimeout(initTimer);
   }, []);
 
-  // Monitora o scroll contínuo e faz o teletransporte imperceptível nas extremidades
+  // Monitora o scroll e executa o teletransporte imperceptível
   const handleScroll = useCallback(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -229,85 +229,85 @@ export const ServicesSection: React.FC = () => {
     const singleSetWidth = el.scrollWidth / 3;
     if (singleSetWidth <= 0) return;
 
-    // Se chegar muito perto do início, joga para o conjunto do meio
-    if (el.scrollLeft < 20) {
-      el.scrollLeft += singleSetWidth;
+    // Se aproximar do início, reposiciona para o bloco do meio
+    if (el.scrollLeft <= 10) {
+      el.scrollLeft = singleSetWidth + el.scrollLeft;
     }
-    // Se chegar muito perto do fim, joga de volta para o conjunto do meio
-    else if (el.scrollLeft >= singleSetWidth * 2 - 20) {
-      el.scrollLeft -= singleSetWidth;
+    // Se aproximar do final, reposiciona para o bloco do meio
+    else if (el.scrollLeft >= singleSetWidth * 2 - 10) {
+      el.scrollLeft = el.scrollLeft - singleSetWidth;
     }
   }, []);
 
-  // Efeito de movimento contínuo infinito suave (auto-scroll) que pausa com hover ou toque
+  // Movimento contínuo infinito suave (auto-scroll) que pausa com hover, drag ou touch
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    let animationFrameId: number;
-    let lastTime = performance.now();
+    let animId: number;
+    let prevTime = performance.now();
 
-    const step = (time: number) => {
-      const delta = time - lastTime;
-      lastTime = time;
+    const loop = (currentTime: number) => {
+      const dt = currentTime - prevTime;
+      prevTime = currentTime;
 
-      if (!isPaused && !isDragging && el) {
-        // Velocidade suave de deslocamento (cerca de 25px por segundo)
-        el.scrollLeft += (delta * 0.035);
+      if (!isHovered && !isPointerDown && el) {
+        el.scrollLeft += dt * 0.035; // deslocamento sutil de ~25px/s
         handleScroll();
       }
 
-      animationFrameId = requestAnimationFrame(step);
+      animId = requestAnimationFrame(loop);
     };
 
-    animationFrameId = requestAnimationFrame(step);
+    animId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(animId);
+  }, [isHovered, isPointerDown, handleScroll]);
 
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isPaused, isDragging, handleScroll]);
-
-  // Navegação manual por botões com loop infinito
+  // Navegação por setas infinitas (nunca desabilitam)
   const scrollStep = (direction: "left" | "right") => {
     const el = containerRef.current;
     if (!el) return;
 
-    const cardWidth = 380; // largura aproximada do card + gap
+    const cardWidth = 380;
     el.scrollBy({
       left: direction === "left" ? -cardWidth : cardWidth,
       behavior: "smooth",
     });
 
-    // Checa o reposicionamento logo após a animação
     setTimeout(handleScroll, 350);
   };
 
-  // Suporte a Arrastar com Mouse (Click & Drag)
-  const handleMouseDown = (e: React.MouseEvent) => {
+  // Suporte a Pointer Events (Mouse Drag & Touch Fluidos)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = containerRef.current;
     if (!el) return;
 
-    setIsDragging(true);
-    setHasMoved(false);
-    setStartX(e.pageX - el.offsetLeft);
-    setScrollLeftState(el.scrollLeft);
+    setIsPointerDown(true);
+    setHasDragged(false);
+    setStartX(e.clientX);
+    setScrollLeftPos(el.scrollLeft);
+    el.setPointerCapture(e.pointerId);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    e.preventDefault();
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPointerDown) return;
     const el = containerRef.current;
     if (!el) return;
 
-    const x = e.pageX - el.offsetLeft;
-    const walk = (x - startX) * 1.5; // multiplicador de sensibilidade do drag
-    if (Math.abs(walk) > 5) {
-      setHasMoved(true);
+    const deltaX = e.clientX - startX;
+    if (Math.abs(deltaX) > 6) {
+      setHasDragged(true);
     }
-    el.scrollLeft = scrollLeftState - walk;
+    el.scrollLeft = scrollLeftPos - deltaX * 1.3;
     handleScroll();
   };
 
-  const handleMouseUp = () => {
-    setIsDragging(false);
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIsPointerDown(false);
+    const el = containerRef.current;
+    if (el && el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
   };
 
   return (
@@ -350,7 +350,7 @@ export const ServicesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Controles do Carrossel Infinito com Setas Direita e Esquerda */}
+        {/* Controles do Carrossel Infinito */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -382,7 +382,7 @@ export const ServicesSection: React.FC = () => {
       {/* =========================================================================
           TRILHA DO CARROSSEL INFINITO COM DRAG E CARDS MINIMALISTAS
          ========================================================================= */}
-      <div className="relative w-full">
+      <div className="relative w-full overflow-hidden">
         {/* Sombras de fade suave nas bordas laterais */}
         <div
           aria-hidden="true"
@@ -396,18 +396,14 @@ export const ServicesSection: React.FC = () => {
         <div
           ref={containerRef}
           onScroll={handleScroll}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => {
-            setIsPaused(false);
-            handleMouseUp();
-          }}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
-          className={`flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-2 select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 sm:px-8 ${
-            isDragging ? "cursor-grabbing" : "cursor-grab"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          className={`flex gap-5 sm:gap-6 overflow-x-auto pb-6 pt-2 select-none touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 sm:px-8 ${
+            isPointerDown ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
           {infiniteServicos.map((servico, idx) => {
@@ -431,11 +427,9 @@ export const ServicesSection: React.FC = () => {
                       <IconComponent className={`h-5 w-5 ${servico.iconColor}`} />
                     </div>
 
-                    {servico.badge && (
-                      <span className="rounded-full bg-blue-950/70 border border-blue-500/30 px-3 py-1 text-[11px] font-semibold text-blue-300 tracking-tight">
-                        {servico.badge}
-                      </span>
-                    )}
+                    <span className="rounded-full bg-blue-950/70 border border-blue-500/30 px-3 py-1 text-[11px] font-semibold text-blue-300 tracking-tight">
+                      {servico.badge}
+                    </span>
                   </div>
 
                   {/* Nome do Serviço */}
@@ -479,7 +473,7 @@ export const ServicesSection: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => {
-                      if (hasMoved) {
+                      if (hasDragged) {
                         e.preventDefault();
                       }
                     }}
