@@ -52,10 +52,10 @@ export const Navbar: React.FC = () => {
           </a>
 
           <a
-            href="#nichos"
+            href="#servicos"
             className="hover:text-white transition-colors whitespace-nowrap"
           >
-            Cases
+            Serviços
           </a>
 
           <a
@@ -64,13 +64,6 @@ export const Navbar: React.FC = () => {
           >
             <span>Combo Growth</span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          </a>
-
-          <a
-            href="#servicos"
-            className="hover:text-white transition-colors whitespace-nowrap"
-          >
-            Serviços
           </a>
 
           <a
@@ -127,11 +120,11 @@ export const Navbar: React.FC = () => {
               Método A.C.C.O
             </a>
             <a
-              href="#nichos"
+              href="#servicos"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-xl px-3.5 py-2 text-slate-300 font-medium hover:bg-slate-900"
             >
-              Cases Práticos de Vendas
+              Nossos Serviços
             </a>
             <a
               href="#combo-growth"
@@ -140,13 +133,6 @@ export const Navbar: React.FC = () => {
             >
               <span>Combo Growth (R$ 1.600/mês)</span>
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            </a>
-            <a
-              href="#servicos"
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-xl px-3.5 py-2 text-slate-300 font-medium hover:bg-slate-900"
-            >
-              Serviços e Planos
             </a>
             <a
               href="#sobre"

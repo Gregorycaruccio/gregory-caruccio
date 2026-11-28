@@ -3,9 +3,8 @@ import { ScrollDepthBackground } from "./components/ScrollDepthBackground";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { EcosystemSection } from "./components/EcosystemSection";
-import { PortfolioSection } from "./components/PortfolioSection";
-import { ComboGrowthSection } from "./components/ComboGrowthSection";
 import { ServicesSection } from "./components/ServicesSection";
+import { ComboGrowthSection } from "./components/ComboGrowthSection";
 import { AboutSection } from "./components/AboutSection";
 import { ProcessSection } from "./components/ProcessSection";
 import { CtaBanner } from "./components/CtaBanner";
@@ -26,9 +25,8 @@ export const App: React.FC = () => {
         <main className="flex-1 overflow-x-clip">
           <Hero />
           <EcosystemSection />
-          <PortfolioSection />
-          <ComboGrowthSection />
           <ServicesSection />
+          <ComboGrowthSection />
           <AboutSection />
           <ProcessSection />
           <CtaBanner />

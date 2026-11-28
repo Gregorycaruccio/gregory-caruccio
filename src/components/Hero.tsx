@@ -173,10 +173,10 @@ export const Hero: React.FC = () => {
 
               <div className="mt-6">
                 <a
-                  href="#nichos"
+                  href="#servicos"
                   className="inline-flex items-center gap-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-white px-6 py-3 text-xs sm:text-sm font-bold transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] shadow-sm"
                 >
-                  <span>Ver Cases Práticos Detalhados</span>
+                  <span>Conhecer Nossos Serviços</span>
                   <ArrowRight className="h-4 w-4 text-slate-300" />
                 </a>
               </div>
