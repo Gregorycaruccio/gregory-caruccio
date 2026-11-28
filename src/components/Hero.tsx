@@ -153,31 +153,37 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Ilha de Métricas Auditadas (Estilo Saasify Stats) */}
-        <div className="mt-8 mb-12 sm:mb-16 rounded-[2.5rem] border border-slate-200/90 bg-white/95 backdrop-blur-md p-8 sm:p-12 shadow-sm relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Ilha de Métricas Auditadas com Profundidade Dark */}
+        <div className="mt-8 mb-12 sm:mb-16 rounded-[2.5rem] border border-white/[0.08] bg-[#070B16]/95 backdrop-blur-md p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          {/* Glow de Fundo Interno */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl"
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
             
             {/* Lado Esquerdo */}
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 border border-blue-200 bg-blue-50 text-blue-700 text-xs px-3.5 py-1.5 rounded-full font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 border border-blue-500/30 bg-blue-950/60 text-blue-400 text-xs px-3.5 py-1.5 rounded-full font-bold uppercase tracking-wider mb-4 shadow-sm">
                 <span>Resultados Auditados em Caixa</span>
               </div>
 
-              <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-slate-950 tracking-tight leading-tight">
-                Resultados comprovados no caixa <span className="text-blue-600">de empresas reais.</span>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight">
+                Resultados comprovados no caixa <span className="text-blue-400">de empresas reais.</span>
               </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
                 Zero relatórios de vaidade com curtidas vazias. Conhecemos a rotina da loja física, a sazonalidade do litoral, o estoque de seminovos e o fechamento direto no WhatsApp.
               </p>
 
               <div className="mt-6">
                 <a
                   href="#servicos"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-white px-6 py-3 text-xs sm:text-sm font-bold transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 text-xs sm:text-sm font-bold transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-blue-500/25"
                 >
                   <span>Conhecer Nossos Serviços</span>
-                  <ArrowRight className="h-4 w-4 text-slate-300" />
+                  <ArrowRight className="h-4 w-4 text-blue-200" />
                 </a>
               </div>
             </div>
@@ -185,44 +191,44 @@ export const Hero: React.FC = () => {
             {/* Lado Direito: Grid Bento com Métricas Auditadas */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200 sm:col-span-2">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0A0F1E] p-5 sm:p-6 hover:bg-[#0E1528] hover:border-blue-500/40 transition-all duration-200 sm:col-span-2 shadow-sm">
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                   Conversão Clique → WhatsApp
                 </span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <code className="font-mono text-slate-950 font-black text-3xl sm:text-4xl tracking-tight">
+                  <code className="font-mono text-white font-black text-3xl sm:text-4xl tracking-tight">
                     85,7%
                   </code>
                 </div>
-                <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
+                <p className="mt-2 text-xs text-slate-400 font-sans leading-relaxed">
                   Média de visitantes de anúncios que efetivamente abrem a conversa de compra no WhatsApp para negociar.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0A0F1E] p-5 sm:p-6 hover:bg-[#0E1528] hover:border-blue-500/40 transition-all duration-200 shadow-sm">
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                   Custo por Lead Qualificado
                 </span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <code className="font-mono text-blue-700 font-black text-3xl sm:text-4xl tracking-tight">
+                  <code className="font-mono text-blue-400 font-black text-3xl sm:text-4xl tracking-tight">
                     R$ 3,40
                   </code>
                 </div>
-                <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
+                <p className="mt-2 text-xs text-slate-400 font-sans leading-relaxed">
                   Custo médio por conversa de comprador pronto para fechar negócio.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all duration-200">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0A0F1E] p-5 sm:p-6 hover:bg-[#0E1528] hover:border-blue-500/40 transition-all duration-200 shadow-sm">
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                   Taxa de Retenção
                 </span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <code className="font-mono text-emerald-600 font-black text-3xl sm:text-4xl tracking-tight">
+                  <code className="font-mono text-emerald-400 font-black text-3xl sm:text-4xl tracking-tight">
                     98%
                   </code>
                 </div>
-                <p className="mt-2 text-xs text-slate-600 font-sans leading-relaxed">
+                <p className="mt-2 text-xs text-slate-400 font-sans leading-relaxed">
                   Contratos renovados mês a mês pelo retorno comprovado, sem fidelidade forçada.
                 </p>
               </div>
